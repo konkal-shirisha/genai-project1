@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Lab Data Cleaning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #2c7be5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 30px auto;
+            width: 80%;
+            background-color: #ffffff;
+            display: none;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #2c7be5;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Medical Lab Data Cleaning</h1>
+
+<button onclick="loadData()">Show Cleaned Data</button>
+
+<table id="dataTable">
+    <thead>
+        <tr>
+            <th>Patient ID</th>
+            <th>Glucose (mmol/L)</th>
+            <th>Cholesterol (mmol/L)</th>
+            <th>Glucose Normalized</th>
+            <th>Cholesterol Normalized</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+function loadData() {
+    const data = [
+        [1, 5.00, 4.65, 0.12, 0.45],
+        [2, 5.86, 6.50, 0.35, 0.78],
+        [3, 7.20, 6.47, 0.62, 0.77],
+        [4, 8.50, 5.51, 0.85, 0.58],
+        [5, 5.80, 4.91, 0.33, 0.48]
+    ];
+
+    const table = document.getElementById("dataTable");
+    const tbody = table.querySelector("tbody");
+    tbody.innerHTML = "";
+
+    data.forEach(row => {
+        const tr = document.createElement("tr");
+        row.forEach(cell => {
+            const td = document.createElement("td");
+            td.textContent = cell;
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    });
+
+    table.style.display = "table";
+}
+</script>
+
+</body>
+</html>
